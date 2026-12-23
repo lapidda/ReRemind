@@ -39,9 +39,24 @@ All data stays on the phone. The app has no internet permission.
 
 ## Install
 
-Download the APK from the [latest release](https://github.com/lapidda/ReRemind/releases/latest) and open it on your phone (Android 8 or newer). Android asks you to allow installs from your browser.
+ReRemind is not in the Play Store. You install it from an APK file, which takes about a minute. You need Android 8 or newer.
 
-Some phones stop background apps to save battery. If notifications arrive late, set ReRemind's battery use to "Not restricted" in the Android settings.
+1. On your phone, open the [latest release](https://github.com/lapidda/ReRemind/releases/latest).
+2. Under **Assets**, tap the file that ends in `.apk` and download it. If the browser warns about the file type, choose to keep it.
+3. Open the downloaded file from the notification or from your Files app.
+4. The first time, Android blocks installs from your browser or Files app. Tap **Settings**, turn on **Allow from this source** and go back.
+5. Tap **Install**. If Play Protect asks because it doesn't know the app, you can let it scan the app first.
+6. Open ReRemind, set your awake and work times, and allow notifications. Without them, it can't annoy you.
+
+The exact wording differs a little between phones. Once ReRemind is installed, you can turn **Allow from this source** off again.
+
+### Update
+
+Download the APK of the new release and open it. It installs over the old version and keeps your TODOs. Don't uninstall the old version first, because that deletes them.
+
+### Notifications arrive late or not at all?
+
+Some phones stop background apps to save battery. Open the Android settings, go to **Apps > ReRemind > Battery** and choose **Unrestricted**. Also check that notifications are allowed for ReRemind.
 
 ## Development
 
