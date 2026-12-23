@@ -42,6 +42,7 @@ fun App(app: ReRemindApp) {
                 app.nag { saveSettings(settings) }
                 screen = Screen.List
             },
+            onTry = { alert -> app.nag { tryOut(alert) } },
         )
     }
 }

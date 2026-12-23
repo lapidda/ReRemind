@@ -12,6 +12,7 @@ class NagReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             ALARM -> context.app.nag(this) { onAlarm() }
+            QUIET -> context.app.nag(this) { quiet() }
             NOT_YET -> context.app.nag(this) { notYet() }
             DONE -> {
                 val id = intent.data?.lastPathSegment?.toLongOrNull() ?: return
@@ -22,10 +23,12 @@ class NagReceiver : BroadcastReceiver() {
 
     companion object {
         private const val ALARM = "io.github.lapidda.reremind.ALARM"
+        private const val QUIET = "io.github.lapidda.reremind.QUIET"
         private const val DONE = "io.github.lapidda.reremind.DONE"
         private const val NOT_YET = "io.github.lapidda.reremind.NOT_YET"
 
         fun alarm(context: Context) = pending(context, Intent(ALARM))
+        fun quiet(context: Context) = pending(context, Intent(QUIET))
         fun notYet(context: Context) = pending(context, Intent(NOT_YET))
 
         /** The ID is part of the data, because extras alone would make all PendingIntents equal. */

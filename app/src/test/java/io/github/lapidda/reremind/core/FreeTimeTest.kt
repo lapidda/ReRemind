@@ -54,6 +54,12 @@ class FreeTimeTest {
         assertTrue(nurse.isFree(at(monday, 15)))
     }
 
+    @Test fun `knows when free time ends`() {
+        assertEquals(at(monday, 7), free.freeUntil(at(monday, 6, 59)))
+        assertEquals(at(monday, 22), free.freeUntil(at(monday, 16)))
+        assertNull(free.freeUntil(at(monday, 12)))
+    }
+
     @Test fun `no free time at all`() {
         val none = FreeTime(Settings(workDays = (1..7).toSet(), workStart = 6 * 60, workEnd = 22 * 60))
         assertNull(none.firstFreeFrom(at(monday, 10)))

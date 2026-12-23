@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.lapidda.reremind.R
+import io.github.lapidda.reremind.core.Alert
 import io.github.lapidda.reremind.core.FreeTime
 import io.github.lapidda.reremind.core.Settings
 import kotlinx.serialization.json.Json
@@ -48,7 +49,7 @@ private val SettingsSaver = Saver<Settings, String>(
 )
 
 @Composable
-fun SettingsScreen(initial: Settings, onBack: (() -> Unit)?, onSave: (Settings) -> Unit) {
+fun SettingsScreen(initial: Settings, onBack: (() -> Unit)?, onSave: (Settings) -> Unit, onTry: (Alert) -> Unit) {
     var settings by rememberSaveable(stateSaver = SettingsSaver) { mutableStateOf(initial) }
     val today = remember { LocalDate.now() }
     val freeDays = (0L..6L).count { FreeTime(settings).freeMinutes(today.plusDays(it)) > 0 }
@@ -102,6 +103,8 @@ fun SettingsScreen(initial: Settings, onBack: (() -> Unit)?, onSave: (Settings) 
                     color = MaterialTheme.colorScheme.error,
                 )
             }
+            AlertSettings(settings.alert, onChange = { settings = settings.copy(alert = it) }, onTry = onTry)
+
             Button(onClick = { onSave(settings) }, enabled = freeDays > 0, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.save))
             }

@@ -32,6 +32,9 @@ class FreeTime(private val settings: Settings) {
 
     fun isFree(t: LocalDateTime) = spans(awakeDay(t)).any { t in it }
 
+    /** When the free span around [t] ends, or null if [t] is not free. */
+    fun freeUntil(t: LocalDateTime): LocalDateTime? = spans(awakeDay(t)).firstOrNull { t in it }?.end
+
     fun freeMinutes(day: LocalDate) = spans(day).sumOf { it.minutes }
 
     /** The given moment if it is free, else the start of the next free span. Null if there is no free time at all. */

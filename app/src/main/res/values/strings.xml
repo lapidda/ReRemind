@@ -4,6 +4,7 @@
 
     <string name="channel_name">Überfällige TODOs</string>
     <string name="channel_description">Nervt dich, bis du sie erledigt hast.</string>
+    <string name="quiet_channel_name">Ohne neuen Ton</string>
     <plurals name="overdue_count">
         <item quantity="one">%d TODO überfällig</item>
         <item quantity="other">%d TODOs überfällig</item>
@@ -42,6 +43,24 @@
     <string name="to_next_day">Bis (Folgetag)</string>
     <string name="no_free_time">An manchen Tagen bleibt so keine freie Zeit. An diesen Tagen kommt keine Benachrichtigung.</string>
     <string name="never_free_time">So bleibt überhaupt keine freie Zeit. Dann kann ich dich nie erinnern.</string>
+
+    <string name="alert">So nerve ich dich</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_off">Aus</string>
+    <string name="vibration_normal">Normal</string>
+    <string name="vibration_strong">Kräftig</string>
+    <string name="sound">Ton</string>
+    <string name="sound_none">Kein Ton</string>
+    <string name="sound_tone">Klingelton</string>
+    <string name="sound_default">Standardton</string>
+    <string name="sound_speech">Roast vorlesen</string>
+    <string name="sound_speech_text">Alle in der Nähe hören mit.</string>
+    <string name="change">Ändern</string>
+    <string name="insistent">Wiederholen, bis du reagierst</string>
+    <string name="insistent_text">Höchstens eine Minute lang</string>
+    <string name="try_out">Ausprobieren</string>
+    <string name="try_text">So klinge ich, wenn du deine Deadline verpasst.</string>
+    <string name="no_voice">Auf deinem Handy fehlt eine deutsche Stimme. Ich nehme so lange den Klingelton.</string>
 
     <string name="permission_text">Ohne Benachrichtigungen kann ich dich nicht nerven.</string>
     <string name="permission_allow">Erlauben</string>

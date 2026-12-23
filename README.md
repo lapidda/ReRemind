@@ -4,16 +4,18 @@ An Android TODO app that makes you pick a deadline, then roasts you until the TO
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/add.png" width="200" alt="New TODO screen with four suggested deadlines"></td>
-    <td><img src="docs/screenshots/notification.png" width="200" alt="Notification with a roast and three overdue TODOs, each with a done button"></td>
-    <td><img src="docs/screenshots/list.png" width="200" alt="TODO list with overdue, open and done sections"></td>
-    <td><img src="docs/screenshots/settings.png" width="200" alt="Settings for awake time, work time and work days"></td>
+    <td><img src="docs/screenshots/add.png" width="155" alt="New TODO screen with four suggested deadlines"></td>
+    <td><img src="docs/screenshots/notification.png" width="155" alt="Notification with a roast and three overdue TODOs, each with a done button"></td>
+    <td><img src="docs/screenshots/list.png" width="155" alt="TODO list with overdue, open and done sections"></td>
+    <td><img src="docs/screenshots/settings.png" width="155" alt="Settings for awake time, work time and work days"></td>
+    <td><img src="docs/screenshots/alert.png" width="155" alt="Settings for vibration, sound, repeating and a button to try them out"></td>
   </tr>
   <tr>
     <td align="center">Pick a deadline</td>
     <td align="center">Get roasted</td>
     <td align="center">See what is overdue</td>
     <td align="center">Set your quiet times</td>
+    <td align="center">Choose your torture</td>
   </tr>
 </table>
 
@@ -22,6 +24,7 @@ An Android TODO app that makes you pick a deadline, then roasts you until the TO
 - **You have to pick a deadline.** Each new TODO offers 3 to 5 deadlines based on its title and your free time.
 - **Miss it and it gets on your nerves.** All overdue TODOs share one notification, and the roasts get harsher every day.
 - **It leaves you alone when it should.** You set when you are awake and when you work. Nothing arrives while you sleep or work.
+- **You choose how it annoys you.** Vibration, any ringtone on your phone, or a voice that reads the roast out loud. On request it repeats until you react, for up to a minute.
 - **Every notification wants an answer.** "Hab ich gemacht" checks the TODO. "Noch nicht" brings the next notification later the same day.
 
 | Days overdue | Notifications |
@@ -34,6 +37,8 @@ An Android TODO app that makes you pick a deadline, then roasts you until the TO
 | 5 and more | 10 |
 
 The most overdue TODO sets the number, and it never goes above 10 a day in total. "Noch nicht" can add to the smaller numbers.
+
+Sounds follow your phone: silent mode, Do Not Disturb and the notification volume all apply. Reading out loud needs a German voice, which most phones have. Without one, ReRemind uses the ringtone.
 
 All data stays on the phone. The app has no internet permission.
 

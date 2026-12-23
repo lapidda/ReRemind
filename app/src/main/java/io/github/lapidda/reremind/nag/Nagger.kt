@@ -1,21 +1,29 @@
 package io.github.lapidda.reremind.nag
 
 import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
 import io.github.lapidda.reremind.R
 import io.github.lapidda.reremind.Store
+import io.github.lapidda.reremind.core.Alert
 import io.github.lapidda.reremind.core.AppState
 import io.github.lapidda.reremind.core.FreeTime
 import io.github.lapidda.reremind.core.NagPlanner
 import io.github.lapidda.reremind.core.Roasts
 import io.github.lapidda.reremind.core.Settings
+import io.github.lapidda.reremind.core.Sound
 import io.github.lapidda.reremind.core.Todo
 import java.time.LocalDateTime
 import java.time.ZoneId
 
 /** Every change goes through here, so the next alarm and the visible notification always match the TODOs. */
-class Nagger(private val context: Context, private val store: Store, private val notifier: Notifier) {
+class Nagger(
+    private val context: Context,
+    private val store: Store,
+    private val notifier: Notifier,
+    private val speech: Speech,
+) {
     private val alarms = context.getSystemService(AlarmManager::class.java)
 
     @Synchronized
@@ -58,8 +66,45 @@ class Nagger(private val context: Context, private val store: Store, private val
     @Synchronized
     fun reschedule() = change { state, _ -> state }
 
+    suspend fun onAlarm() {
+        val roast = nextRoast() ?: return
+        val alert = store.state.value.settings.alert
+        // Takes a moment, so it must not hold the lock.
+        val spoken = alert.sound == Sound.SPEECH && speech.prepare(roast)
+        show(roast, if (spoken) alert else alert.withoutSpeech())
+    }
+
+    /** Lets the user hear settings that are not saved yet. */
+    suspend fun tryOut(alert: Alert) {
+        val wantsSpeech = alert.sound == Sound.SPEECH
+        val sample = context.getString(R.string.try_text)
+        val spoken = wantsSpeech && speech.prepare(sample)
+        val text = if (wantsSpeech && !spoken) context.getString(R.string.no_voice) else sample
+        notifier.showSample(text, if (spoken) alert else alert.withoutSpeech(), speech.uri)
+    }
+
+    /** Ends the sound but keeps the notification. */
     @Synchronized
-    fun onAlarm() {
+    fun quiet() = notifier.quiet()
+
+    @Synchronized
+    private fun show(roast: String, alert: Alert) {
+        val now = LocalDateTime.now()
+        val state = store.state.value
+        // The user may have checked the last one in the meantime.
+        val overdue = state.overdue(now).ifEmpty { return }
+        notifier.show(overdue, roast, alert, speech.uri)
+        // Some ringtones loop forever, so a chosen one needs an end as well. No sound may reach into work or sleep.
+        if (alert.insistent || alert.tone != null) {
+            val end = now.plusSeconds(if (alert.insistent) INSISTENT_SECONDS else TONE_SECONDS)
+            setAlarm(minOf(end, FreeTime(state.settings).freeUntil(now) ?: now), NagReceiver.quiet(context))
+        }
+    }
+
+    /** Records the notification that is due now and returns its text, or null if none is due. */
+    @Synchronized
+    private fun nextRoast(): String? {
+        var text: String? = null
         val now = LocalDateTime.now()
         val state = store.state.value
         val due = state.nag.nextAt
@@ -68,7 +113,7 @@ class Nagger(private val context: Context, private val store: Store, private val
         if (due != null && due <= now && overdue.isNotEmpty() && FreeTime(state.settings).isFree(now)) {
             val planner = NagPlanner(state.settings)
             val roast = Roasts.pick(overdue, planner.severity(overdue, now), state.nag.recentRoasts)
-            notifier.show(overdue, roast.text, alert = true)
+            text = roast.text
             store.update { s ->
                 s.copy(
                     todos = s.todos.map { if (it.isOverdue(now)) it.copy(naggedAt = it.naggedAt ?: now) else it },
@@ -78,6 +123,7 @@ class Nagger(private val context: Context, private val store: Store, private val
             }
         }
         reschedule()
+        return text
     }
 
     private fun change(edit: (AppState, LocalDateTime) -> AppState) {
@@ -86,12 +132,10 @@ class Nagger(private val context: Context, private val store: Store, private val
             val new = edit(old, now)
             new.copy(nag = new.nag.copy(nextAt = NagPlanner(new.settings).next(new.todos, new.nag, now)))
         }.nag.nextAt
-        setAlarm(next)
+        if (next == null) alarms.cancel(NagReceiver.alarm(context)) else setAlarm(next, NagReceiver.alarm(context))
     }
 
-    private fun setAlarm(at: LocalDateTime?) {
-        val intent = NagReceiver.alarm(context)
-        if (at == null) return alarms.cancel(intent)
+    private fun setAlarm(at: LocalDateTime, intent: PendingIntent) {
         val millis = at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()
         if (exact) {
@@ -106,11 +150,18 @@ class Nagger(private val context: Context, private val store: Store, private val
         if (!notifier.isShowing()) return
         val overdue = store.state.value.overdue(LocalDateTime.now())
         if (overdue.isEmpty()) notifier.cancel()
-        else notifier.show(overdue, context.getString(R.string.notification_progress), alert = false)
+        else notifier.showQuietly(overdue, context.getString(R.string.notification_progress))
     }
 
     private fun AppState.overdue(now: LocalDateTime) = todos.filter { it.isOverdue(now) }.sortedBy { it.deadline }
 
     private fun AppState.mapTodo(id: Long, edit: (Todo) -> Todo) =
         copy(todos = todos.map { if (it.id == id) edit(it) else it })
+
+    private fun Alert.withoutSpeech() = if (sound == Sound.SPEECH) copy(sound = Sound.TONE) else this
+
+    private companion object {
+        const val INSISTENT_SECONDS = 60L
+        const val TONE_SECONDS = 30L
+    }
 }

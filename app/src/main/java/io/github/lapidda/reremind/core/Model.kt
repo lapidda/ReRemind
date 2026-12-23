@@ -32,7 +32,23 @@ data class Settings(
     val workDays: Set<Int> = setOf(1, 2, 3, 4, 5),
     val workStart: Int = 7 * 60,
     val workEnd: Int = 16 * 60,
+    val alert: Alert = Alert(),
 )
+
+/** How a notification gets attention. The defaults match version 1.0.0. */
+@Serializable
+data class Alert(
+    val vibration: Vibration = Vibration.NORMAL,
+    val sound: Sound = Sound.TONE,
+    /** URI of the chosen ringtone, or null for the phone's default notification sound. */
+    val tone: String? = null,
+    /** Repeat sound and vibration until the user reacts. */
+    val insistent: Boolean = false,
+)
+
+enum class Vibration { OFF, NORMAL, STRONG }
+
+enum class Sound { NONE, TONE, SPEECH }
 
 @Serializable
 data class NagState(
