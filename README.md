@@ -2,6 +2,21 @@
 
 An Android TODO app that makes you pick a deadline, then roasts you until the TODO is done. The app speaks German.
 
+<table>
+  <tr>
+    <td><img src="docs/screenshots/add.png" width="200" alt="New TODO screen with four suggested deadlines"></td>
+    <td><img src="docs/screenshots/notification.png" width="200" alt="Notification with a roast and three overdue TODOs, each with a done button"></td>
+    <td><img src="docs/screenshots/list.png" width="200" alt="TODO list with overdue, open and done sections"></td>
+    <td><img src="docs/screenshots/settings.png" width="200" alt="Settings for awake time, work time and work days"></td>
+  </tr>
+  <tr>
+    <td align="center">Pick a deadline</td>
+    <td align="center">Get roasted</td>
+    <td align="center">See what is overdue</td>
+    <td align="center">Set your quiet times</td>
+  </tr>
+</table>
+
 ## What it does
 
 - **You have to pick a deadline.** Each new TODO offers 3 to 5 deadlines based on its title and your free time.
