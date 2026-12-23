@@ -1,0 +1,51 @@
+# ReRemind
+
+An Android TODO app that makes you pick a deadline, then roasts you until the TODO is done. The app speaks German.
+
+## What it does
+
+- **You have to pick a deadline.** Each new TODO offers 3 to 5 deadlines based on its title and your free time.
+- **Miss it and it gets on your nerves.** All overdue TODOs share one notification, and the roasts get harsher every day.
+- **It leaves you alone when it should.** You set when you are awake and when you work. Nothing arrives while you sleep or work.
+- **Every notification wants an answer.** "Hab ich gemacht" checks the TODO. "Noch nicht" brings the next notification later the same day.
+
+| Days overdue | Notifications |
+| --- | --- |
+| 0 | 1, right after the deadline |
+| 1 | 2 or 3 |
+| 2 | 5 |
+| 3 | 7 |
+| 4 | 9 |
+| 5 and more | 10 |
+
+The most overdue TODO sets the number, and it never goes above 10 a day in total. "Noch nicht" can add to the smaller numbers.
+
+All data stays on the phone. The app has no internet permission.
+
+## Install
+
+Download the APK from the [latest release](https://github.com/lapidda/ReRemind/releases/latest) and open it on your phone (Android 8 or newer). Android asks you to allow installs from your browser.
+
+Some phones stop background apps to save battery. If notifications arrive late, set ReRemind's battery use to "Not restricted" in the Android settings.
+
+## Development
+
+You need JDK 17 or newer and the Android SDK.
+
+```sh
+./gradlew testDebugUnitTest lintDebug   # tests and lint
+./gradlew installDebug                  # install on a connected phone
+```
+
+The rules live in `core/` as plain Kotlin without Android: `FreeTime`, `NagPlanner`, `DeadlineSuggester` and `Roasts`. `nag/Nagger` connects them to alarms and notifications.
+
+### Issues and tickets
+
+New issues get the label `triage`. Once reviewed, they become a `ticket` with acceptance criteria and a milestone, or they are closed with a reason.
+
+### Release
+
+1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Push a matching tag, for example `v1.0.1`.
+
+GitHub Actions then tests, builds and signs the APK and publishes the release. This needs the repository secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`.

@@ -1,0 +1,10 @@
+name: Idea
+description: Something the app should do
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the app do, and why?
+    validations:
+      required: true

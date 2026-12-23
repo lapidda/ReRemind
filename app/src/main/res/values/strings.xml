@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReRemind</string>
+
+    <string name="channel_name">Überfällige TODOs</string>
+    <string name="channel_description">Nervt dich, bis du sie erledigt hast.</string>
+    <plurals name="overdue_count">
+        <item quantity="one">%d TODO überfällig</item>
+        <item quantity="other">%d TODOs überfällig</item>
+    </plurals>
+    <string name="action_done">Hab ich gemacht</string>
+    <string name="action_not_yet">Noch nicht</string>
+    <string name="done_description">%s: hab ich gemacht</string>
+    <string name="more">+ %d in der App</string>
+    <string name="notification_progress">Na also, geht doch. Und jetzt der Rest.</string>
+
+    <string name="overdue">Überfällig</string>
+    <string name="open">Offen</string>
+    <string name="done">Erledigt</string>
+    <string name="empty_title">Nichts zu tun?</string>
+    <string name="empty_text">Das glaubt dir keiner. Leg ein TODO an.</string>
+    <string name="add">Neues TODO</string>
+    <string name="title_label">Was musst du machen?</string>
+    <string name="pick_deadline">Bis wann? Such dir eins aus.</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="ok">OK</string>
+    <string name="back">Zurück</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_question">„%s“ löschen?</string>
+    <string name="delete_text">Löschen zählt nicht als erledigt.</string>
+    <string name="due">Fällig: %s</string>
+    <string name="was_due">War fällig: %s</string>
+
+    <string name="settings">Einstellungen</string>
+    <string name="settings_intro">Außerhalb deiner Wachzeit und während der Arbeit lasse ich dich in Ruhe.</string>
+    <string name="awake_time">Wachzeit</string>
+    <string name="work_time">Arbeitszeit</string>
+    <string name="work_days">Arbeitstage</string>
+    <string name="from">Von</string>
+    <string name="to">Bis</string>
+    <string name="to_next_day">Bis (Folgetag)</string>
+    <string name="no_free_time">An manchen Tagen bleibt so keine freie Zeit. An diesen Tagen kommt keine Benachrichtigung.</string>
+    <string name="never_free_time">So bleibt überhaupt keine freie Zeit. Dann kann ich dich nie erinnern.</string>
+
+    <string name="permission_text">Ohne Benachrichtigungen kann ich dich nicht nerven.</string>
+    <string name="permission_allow">Erlauben</string>
+    <string name="exact_text">Ohne die Berechtigung „Wecker und Erinnerungen“ kommen Benachrichtigungen zu spät.</string>
+</resources>
